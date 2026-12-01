@@ -3,6 +3,10 @@ import CreerTypeChambre from "./components/typeChambre/creerTypeChambre";
 import ModifierTypeChambre from "./components/typeChambre/modifierTypeChambre";
 import SupprimerTypeChambre from "./components/typeChambre/supprimerTypeChambre";
 import RechercherTypeChambre from "./components/typeChambre/rechercherTypeChambre";
+import RechercherChambre from "./components/chambre/rechercherChambre";
+import CreerChambre from "./components/chambre/creerChambre";
+import ModifierChambre from "./components/chambre/modifierChambre";
+import SupprimerChambre from "./components/chambre/supprimerChambre";
 import logoChambre from "./components/logo/logoChambre.jpg";
 
 function App() {
@@ -12,6 +16,10 @@ function App() {
       <CreerTypeChambre />
       <ModifierTypeChambre />
       <SupprimerTypeChambre />
+      <RechercherChambre />
+      <CreerChambre />
+      <ModifierChambre />
+      <SupprimerChambre />
 
       <Reservation reservation={reservation1} /> 
       <Reservation reservation={reservation2} />
