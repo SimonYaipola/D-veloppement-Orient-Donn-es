@@ -20,7 +20,7 @@ function App() {
                     <Route path="creer" element={<CreerReservation />} />
                     <Route path="supprimer" element={<SupprimerReservation />} />
                     <Route path="modifier" element={<ModifierReservation />} />
-                    <Route path="client" element={<RechercheClient />} />
+                    <Route path="client" element={<RechercheClient />} />S
                     <Route path="client/creer" element={<CreerClient />} />
                     <Route path="client/modifier" element={<ModifierClient />} />
                     <Route path="client/supprimer" element={<SupprimerClient />} />
@@ -28,6 +28,10 @@ function App() {
             </Routes>
         </BrowserRouter>
     );
+}
+
+function ApplicationLogo(){
+    return <img src={logo} alt="logo de l'hotel" className="centre" />
 }
 
 export default App;
