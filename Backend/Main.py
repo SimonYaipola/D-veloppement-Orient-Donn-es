@@ -40,6 +40,7 @@ from metier.chambreMetier import (
     getChambreParNumero,
     modifierChambre,
     supprimerChambre,
+    getToutesLesChambres,
 )
 from metier.reservationMetier import (
     ReservationDTO,
@@ -53,6 +54,7 @@ from metier.typeChambreMetier import (
     modifierTypeChambre,
     rechercherTypeChambre,
     supprimerTypeChambre,
+    getTousLesTypesChambre,
 )
 
 
@@ -62,12 +64,6 @@ fake_users_db = {
         "full_name": "John Doe",
         "email": "johndoe@example.com",
         "hashed_password": "fakehashedsecret"
-    },
-    "simon":{
-        "username": "simon",
-        "full_name": "Simon-Pierre Larouche",
-        "email": "simonpierre@bienecrit.com",
-        "hashed_password": "fakehashedsimonpierre"
     },
 }
 
@@ -126,6 +122,10 @@ async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]):
     return user
 
 # ---------- Chambre ----------
+
+@app.get("/chambres")
+def rechercher_chambres(current_user: Annotated[User, Depends(get_current_user)]):
+    return getToutesLesChambres()
 
 @app.get("/chambre/{no_chambre}")
 def rechercher_chambre(current_user: Annotated[User, Depends(get_current_user)], no_chambre: int):
@@ -201,6 +201,9 @@ def creer_type_chambre(current_user: Annotated[User, Depends(get_current_user)],
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e)) from e
 
+@app.get("/typesChambre")
+def rechercher_types_chambre(current_user: Annotated[User, Depends(get_current_user)]):
+    return getTousLesTypesChambre()
 
 @app.get("/rechercherTypeChambre/{id_type_chambre}")
 def rechercher_type_chambre(current_user: Annotated[User, Depends(get_current_user)], id_type_chambre: UUID):

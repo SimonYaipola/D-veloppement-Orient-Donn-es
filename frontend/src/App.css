@@ -1,38 +1,141 @@
-.App {
-  text-align: center;
+/* En-tête commun */
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1b2a41;
+  padding: 12px 24px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.logo {
+  color: white;
+  font-size: 1.4rem;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.entete nav {
+  display: flex;
+  gap: 16px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.entete a {
+  color: white;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+/* Panel admin : menu à gauche, contenu à droite */
+.admin {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+}
+
+.admin-menu {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 8px;
+  width: 200px;
+  padding: 16px;
+  border: 1px solid #d0d7e2;
+  border-radius: 8px;
+  background: #f7f8fb;
+  align-self: flex-start;
 }
 
-.App-link {
-  color: #61dafb;
+.admin-menu a {
+  color: #6b3fa0;
+  text-decoration: none;
+  padding: 8px 12px;
+  border: 1px solid #6b3fa0;
+  border-radius: 6px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.admin-contenu {
+  flex: 1;
+}
+
+/* Onglet de la page en cours : NavLink ajoute la classe "active" */
+.entete a.active,
+.admin-menu a.active {
+  background: #efe6fb;
+  color: #6b3fa0;
+}
+
+/* Pied de page */
+.pied {
+  background: #eef1f5;
+  padding: 12px 24px;
+}
+
+/* Tableau des données */
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+
+.tableau th {
+  text-align: left;
+  background: #eef1f5;
+  padding: 10px;
+}
+
+.tableau td {
+  padding: 10px;
+  border-bottom: 1px solid #d0d7e2;
+}
+
+/* Boutons */
+button {
+  padding: 6px 12px;
+  margin-right: 8px;
+  border: 1px solid #1b2a41;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+}
+
+.btn-modifier {
+  border-color: #b35c00;
+  background: #fff1e0;
+  color: #b35c00;
+}
+
+.btn-supprimer {
+  border-color: #b3261e;
+  background: #fdecec;
+  color: #b3261e;
+}
+
+/* Boîtes Modifier / Supprimer */
+.boite {
+  max-width: 400px;
+  padding: 16px;
+  border: 1px solid #d0d7e2;
+  border-radius: 8px;
+
+  /* Popup : la boîte flotte au centre de l'écran */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+
+.boite label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.boite-danger {
+  border-color: #b3261e;
+  background: #fdecec;
+}
+.btn-creer {
+  border-color: #1e7a4c;
+  background: #e6f5ec;
+  color: #1e7a4c;
 }

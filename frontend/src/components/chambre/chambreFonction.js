@@ -1,12 +1,16 @@
-import TypeChambre from "../typeChambre/typeChambreFonction";
-
-function Chambre({ chambre }) {
+function Chambre({ chambre, onModifier, onSupprimer }) {
     return (
-        <div>
-            <h3> Chambre {chambre.numero_chambre} </h3>
-            <p>{chambre.disponible_reservation ? "Disponible" : "Non disponible"}</p>
-            {chambre.autre_informations && <p>{chambre.autre_informations}</p>}
-            <TypeChambre typeChambre={chambre.type_chambre} />
-        </div> );      }
+        <tr>
+            <td>{chambre.numero_chambre}</td>
+            <td>{chambre.type_chambre.nom_type}</td>
+            <td>{chambre.disponible_reservation ? "Disponible" : "Non disponible"}</td>
+            <td>{chambre.autre_informations}</td>
+            <td>
+                <button className="btn-modifier" onClick={() => onModifier(chambre)}>Modifier</button>
+                <button className="btn-supprimer" onClick={() => onSupprimer(chambre)}>Supprimer</button>
+            </td>
+        </tr>
+    );
+}
 
-        export default Chambre;
+export default Chambre;

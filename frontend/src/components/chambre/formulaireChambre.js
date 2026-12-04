@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { mockTypesChambre } from "../typeChambre/mockTypesChambre";
 
-const FormulaireChambre = ({ initial, texteBouton, onEnregistrer }) => {
+const FormulaireChambre = ({ initial, typesChambre = [], texteBouton, onEnregistrer }) => {
     const [champs, setChamps] = useState({
         numero_chambre: initial?.numero_chambre ?? "",
         disponible_reservation: initial?.disponible_reservation ?? true,
@@ -20,7 +19,7 @@ const FormulaireChambre = ({ initial, texteBouton, onEnregistrer }) => {
             numero_chambre: Number(champs.numero_chambre),
             disponible_reservation: champs.disponible_reservation,
             autre_informations: champs.autre_informations.trim() || null,
-            type_chambre: mockTypesChambre.find(
+            type_chambre: typesChambre.find(
                 (type) => type.id_type_chambre === champs.id_type_chambre
             ),
         });
@@ -37,7 +36,7 @@ const FormulaireChambre = ({ initial, texteBouton, onEnregistrer }) => {
                 Type de chambre :{" "}
                 <select name="id_type_chambre" value={champs.id_type_chambre} onChange={changer} required>
                     <option value="">Choisir…</option>
-                    {mockTypesChambre.map((type) => (
+                    {typesChambre.map((type) => (
                         <option key={type.id_type_chambre} value={type.id_type_chambre}>{type.nom_type}</option>
                     ))}
                 </select>
