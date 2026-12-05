@@ -8,22 +8,10 @@ import PageTypesChambre from "./components/typeChambre/pageTypesChambre";
 
 import PageChambres from "./components/chambre/pageChambres";
 
-import RechercherClient from "./components/client/rechercherClient";
-import CreerClient from "./components/client/creerClient";
-import ModifierClient from "./components/client/modifierClient";
-import SupprimerClient from "./components/client/supprimerClient";
+import PageClients from "./components/client/pageClient";
 
 import PageReservation from "./components/reservation/pageReservation";
 
-
-const PageClients = () => (
-  <>
-    <RechercherClient />
-    <CreerClient />
-    <ModifierClient />
-    <SupprimerClient />
-  </>
-);
 
 function App() {
   return (

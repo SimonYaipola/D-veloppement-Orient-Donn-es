@@ -11,7 +11,7 @@ from metier.chambreMetier import creerChambre, getChambreParNumero, ChambreDTO
 from metier.typeChambreMetier import creerTypeChambre, TypeChambreDTO
 from DTO.chambreDTO import TypeChambreDTO
 from metier.reservationMetier import rechercherReservation
-from metier.clientMetier import creerClient, modifierClient, rechercherClient, supprimerClient
+from metier.clientMetier import creerClient, modifierClient, rechercherClient, supprimerClient, getTousLesClients
 from DTO.clientDTO import ClientDTO
 
 from fastapi.middleware.cors import CORSMiddleware
@@ -298,7 +298,11 @@ def read_item(current_user: Annotated[User, Depends(get_current_user)], no_reser
 def rechercher_reservations(current_user: Annotated[User, Depends(get_current_user)]):
     return getToutesLesReservations()
 
-    # ---------- Client ----------
+# ---------- Client ----------
+
+@app.get("/clients")
+def rechercher_clients(current_user: Annotated[User, Depends(get_current_user)]):
+    return getTousLesClients()
 
 @app.post("/creerClient", status_code=201)
 def creer_client(
@@ -319,7 +323,7 @@ def creer_client(
             )
         return creerClient(client)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e)) from e
 
 @app.put("/modifierClient/{id_client}")
 def modifier_client(
@@ -342,7 +346,7 @@ def modifier_client(
     )
         return modifierClient(client)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e)) from e
 
 @app.get("/rechercherClient/{id_client}")
 def rechercher_client(
@@ -352,16 +356,17 @@ def rechercher_client(
     try:
         return rechercherClient(id_client)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=404, detail=str(e)) from e
 
-@app.delete("/supprimerClient{id_client}")
+@app.delete("/supprimerClient/{id_client}")
 def supprimer_client(
     id_client: UUID,
     current_user: Annotated[User, Depends(get_current_user)]):
     try:
-        return supprimerClient(id_client)
+        supprimerClient(id_client)
+        return {"message": "Client supprimé."}
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e)) from e
 
 
 uvicorn.run (app, host="127.0.0.1", port=8000)
