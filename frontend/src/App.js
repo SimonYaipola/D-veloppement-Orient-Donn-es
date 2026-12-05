@@ -13,19 +13,8 @@ import CreerClient from "./components/client/creerClient";
 import ModifierClient from "./components/client/modifierClient";
 import SupprimerClient from "./components/client/supprimerClient";
 
-import RechercherReservation from "./components/reservation/rechercherReservation";
-import CreerReservation from "./components/reservation/creerReservation";
-import ModifierReservation from "./components/reservation/modifierReservation";
-import SupprimerReservation from "./components/reservation/supprimerReservation";
+import PageReservation from "./components/reservation/pageReservation";
 
-const PageReservations = () => (
-  <>
-    <RechercherReservation />
-    <CreerReservation />
-    <ModifierReservation />
-    <SupprimerReservation />
-  </>
-);
 
 const PageClients = () => (
   <>
@@ -45,7 +34,7 @@ function App() {
 
           <Route path="admin" element={<AdminPanel />}>
             <Route index element={<Navigate to="reservations" replace />} />
-            <Route path="reservations" element={<PageReservations />} />
+            <Route path="reservations" element={<PageReservation />} />
             <Route path="chambres" element={<PageChambres />} />
             <Route path="usagers" element={<PageClients />} />
             <Route path="types-chambre" element={<PageTypesChambre />} />

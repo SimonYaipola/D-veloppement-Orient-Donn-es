@@ -13,7 +13,7 @@ from DTO.chambreDTO import TypeChambreDTO
 from metier.reservationMetier import rechercherReservation
 from metier.clientMetier import creerClient, modifierClient, rechercherClient, supprimerClient
 from DTO.clientDTO import ClientDTO
-#from DTO.CriteresRechercheDTO
+
 from fastapi.middleware.cors import CORSMiddleware
 from uuid import UUID
 import uuid
@@ -48,6 +48,7 @@ from metier.reservationMetier import (
     modifierReservation,
     rechercherReservation,
     supprimerReservation,
+    getToutesLesReservations,
 )
 from metier.typeChambreMetier import (
     creerTypeChambre,
@@ -292,6 +293,10 @@ def read_item(current_user: Annotated[User, Depends(get_current_user)], no_reser
         return supprimerReservation(no_reservation)
     except ValueError as e:
         return HTTPException(status_code=404, detail=str(e))
+
+@app.get("/reservations")
+def rechercher_reservations(current_user: Annotated[User, Depends(get_current_user)]):
+    return getToutesLesReservations()
 
     # ---------- Client ----------
 

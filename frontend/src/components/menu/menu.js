@@ -1,6 +1,8 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 
 const Menu = () => {
+    useLocation(); // Force le rechargement du composant lorsque l'URL change
+    const connecte = localStorage.AUTH_TOKEN ? true : false;
     const logout = () => {
         localStorage.removeItem("AUTH_TOKEN");
     };
@@ -13,7 +15,12 @@ const Menu = () => {
                 <NavLink to="/chambres">Chambres à louer</NavLink>
                 <NavLink to="/profil">Profil</NavLink>
                 <NavLink to="/admin">Gestion</NavLink>
-                <NavLink to="/login" onClick={logout}>Connexion / Sortie</NavLink>
+                {connecte ? (
+                    <NavLink to="/login" onClick={logout}>Déconnexion</NavLink>
+                ) : (
+                    <NavLink to="/login">Connexion</NavLink>
+                )}
+
             </nav>
         </header>
 
