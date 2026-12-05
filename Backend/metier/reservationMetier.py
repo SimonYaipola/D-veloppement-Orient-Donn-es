@@ -113,3 +113,8 @@ with Session(engine) as session:
 
             session.delete(reservationASupprimer)
             session.commit()
+
+    def getToutesLesReservations():
+        with Session(engine) as session:
+            reservations = session.execute(select(Reservation)).scalars().all()
+            return [ReservationDTO(r) for r in reservations]

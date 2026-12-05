@@ -1,34 +1,38 @@
-import Reservation from './components/reservation/reservationClasse'; 
-import CreerTypeChambre from "./components/typeChambre/creerTypeChambre";
-import ModifierTypeChambre from "./components/typeChambre/modifierTypeChambre";
-import SupprimerTypeChambre from "./components/typeChambre/supprimerTypeChambre";
-import RechercherTypeChambre from "./components/typeChambre/rechercherTypeChambre";
-import RechercherChambre from "./components/chambre/rechercherChambre";
-import CreerChambre from "./components/chambre/creerChambre";
-import ModifierChambre from "./components/chambre/modifierChambre";
-import SupprimerChambre from "./components/chambre/supprimerChambre";
-import logoChambre from "./components/logo/logoChambre.jpg";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Login from "./components/login/login";
+import "./App.css";
+import Menu from "./components/menu/menu";
+import AdminPanel from "./components/admin/adminPanel";
+
+import PageTypesChambre from "./components/typeChambre/pageTypesChambre";
+
+import PageChambres from "./components/chambre/pageChambres";
+
+import PageClients from "./components/client/pageClient";
+
+import PageReservation from "./components/reservation/pageReservation";
+
 
 function App() {
   return (
-    <>
-      <RechercherTypeChambre />
-      <CreerTypeChambre />
-      <ModifierTypeChambre />
-      <SupprimerTypeChambre />
-      <RechercherChambre />
-      <CreerChambre />
-      <ModifierChambre />
-      <SupprimerChambre />
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Menu />}>
+          <Route index element={<Navigate to="/admin" replace />} />
 
-      <Reservation reservation={reservation1} /> 
-      <Reservation reservation={reservation2} />
-    </>
+          <Route path="admin" element={<AdminPanel />}>
+            <Route index element={<Navigate to="reservations" replace />} />
+            <Route path="reservations" element={<PageReservation />} />
+            <Route path="chambres" element={<PageChambres />} />
+            <Route path="usagers" element={<PageClients />} />
+            <Route path="types-chambre" element={<PageTypesChambre />} />
+          </Route>
+          <Route path="/login" element={<Login />} />
+          <Route path="*" element={<p>Page à venir.</p>} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
-}
-
-function ApplicationLogo(){
-    return <img src={logo} alt="logo de l'hotel" className="centre" />
 }
 
 export default App;

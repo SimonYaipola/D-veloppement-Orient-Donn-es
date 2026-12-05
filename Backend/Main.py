@@ -11,9 +11,9 @@ from metier.chambreMetier import creerChambre, getChambreParNumero, ChambreDTO
 from metier.typeChambreMetier import creerTypeChambre, TypeChambreDTO
 from DTO.chambreDTO import TypeChambreDTO
 from metier.reservationMetier import rechercherReservation
-from metier.clientMetier import creerClient, modifierClient, rechercherClient, supprimerClient
+from metier.clientMetier import creerClient, modifierClient, rechercherClient, supprimerClient, getTousLesClients
 from DTO.clientDTO import ClientDTO
-#from DTO.CriteresRechercheDTO
+
 from fastapi.middleware.cors import CORSMiddleware
 from uuid import UUID
 import uuid
@@ -40,6 +40,7 @@ from metier.chambreMetier import (
     getChambreParNumero,
     modifierChambre,
     supprimerChambre,
+    getToutesLesChambres,
 )
 from metier.reservationMetier import (
     ReservationDTO,
@@ -47,12 +48,14 @@ from metier.reservationMetier import (
     modifierReservation,
     rechercherReservation,
     supprimerReservation,
+    getToutesLesReservations,
 )
 from metier.typeChambreMetier import (
     creerTypeChambre,
     modifierTypeChambre,
     rechercherTypeChambre,
     supprimerTypeChambre,
+    getTousLesTypesChambre,
 )
 
 
@@ -62,12 +65,6 @@ fake_users_db = {
         "full_name": "John Doe",
         "email": "johndoe@example.com",
         "hashed_password": "fakehashedsecret"
-    },
-    "simon":{
-        "username": "simon",
-        "full_name": "Simon-Pierre Larouche",
-        "email": "simonpierre@bienecrit.com",
-        "hashed_password": "fakehashedsimonpierre"
     },
 }
 
@@ -126,6 +123,10 @@ async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]):
     return user
 
 # ---------- Chambre ----------
+
+@app.get("/chambres")
+def rechercher_chambres(current_user: Annotated[User, Depends(get_current_user)]):
+    return getToutesLesChambres()
 
 @app.get("/chambre/{no_chambre}")
 def rechercher_chambre(current_user: Annotated[User, Depends(get_current_user)], no_chambre: int):
@@ -201,6 +202,9 @@ def creer_type_chambre(current_user: Annotated[User, Depends(get_current_user)],
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e)) from e
 
+@app.get("/typesChambre")
+def rechercher_types_chambre(current_user: Annotated[User, Depends(get_current_user)]):
+    return getTousLesTypesChambre()
 
 @app.get("/rechercherTypeChambre/{id_type_chambre}")
 def rechercher_type_chambre(current_user: Annotated[User, Depends(get_current_user)], id_type_chambre: UUID):
@@ -290,7 +294,15 @@ def read_item(current_user: Annotated[User, Depends(get_current_user)], no_reser
     except ValueError as e:
         return HTTPException(status_code=404, detail=str(e))
 
-    # ---------- Client ----------
+@app.get("/reservations")
+def rechercher_reservations(current_user: Annotated[User, Depends(get_current_user)]):
+    return getToutesLesReservations()
+
+# ---------- Client ----------
+
+@app.get("/clients")
+def rechercher_clients(current_user: Annotated[User, Depends(get_current_user)]):
+    return getTousLesClients()
 
 @app.post("/creerClient", status_code=201)
 def creer_client(
@@ -311,7 +323,7 @@ def creer_client(
             )
         return creerClient(client)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e)) from e
 
 @app.put("/modifierClient/{id_client}")
 def modifier_client(
@@ -334,7 +346,7 @@ def modifier_client(
     )
         return modifierClient(client)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e)) from e
 
 @app.get("/rechercherClient/{id_client}")
 def rechercher_client(
@@ -344,16 +356,17 @@ def rechercher_client(
     try:
         return rechercherClient(id_client)
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=404, detail=str(e)) from e
 
-@app.delete("/supprimerClient{id_client}")
+@app.delete("/supprimerClient/{id_client}")
 def supprimer_client(
     id_client: UUID,
     current_user: Annotated[User, Depends(get_current_user)]):
     try:
-        return supprimerClient(id_client)
+        supprimerClient(id_client)
+        return {"message": "Client supprimé."}
     except ValueError as e:
-        return HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=400, detail=str(e)) from e
 
 
 uvicorn.run (app, host="127.0.0.1", port=8000)

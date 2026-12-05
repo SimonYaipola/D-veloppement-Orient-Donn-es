@@ -1,5 +1,5 @@
 from uuid import UUID, uuid4
-
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 from DTO.typechambreDTO import TypeChambreDTO
 from engine.connexion import engine
@@ -75,6 +75,14 @@ with Session(engine) as session:
                 raise ValueError("Le type de chambre est introuvable.")
 
             return TypeChambreDTO(type_trouve)
+        
+    def getTousLesTypesChambre():
+        with Session(engine) as session:
+            stmt = select(TypeChambre).order_by(TypeChambre.nom_type)
+            result = session.execute(stmt)
+
+            return [TypeChambreDTO(typeChambre) for typeChambre in result.scalars()]
+
     def supprimerTypeChambre(id_type_chambre: UUID):
         if id_type_chambre is None:
             raise ValueError(

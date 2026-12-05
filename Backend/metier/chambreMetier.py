@@ -60,6 +60,13 @@ with Session(engine) as session:
             for chambre in result.scalars():
                 return ChambreDTO(chambre)
 
+    def getToutesLesChambres():
+        with Session(engine) as session:
+            stmt = select(Chambre).order_by(Chambre.numero_chambre)
+            result = session.execute(stmt)
+
+            return [ChambreDTO(chambre) for chambre in result.scalars()]
+
     def modifierChambre(chambre: ChambreDTO):
         # TODO : Valider que la chambre existe bien dans la BD et autres validations.
         # TODO : Ajouter gestion des erreurs. On va voir un exemple au prochain cours.

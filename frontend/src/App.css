@@ -1,38 +1,198 @@
-.App {
-  text-align: center;
+/* ---------- Base ---------- */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #dedad3;
+    color: #222;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* ---------- En-tête (menu.js) ---------- */
+.entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background: #2c3e50;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.logo {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 3px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.entete nav a {
+    color: #ddd;
+    text-decoration: none;
+    margin-left: 20px;
 }
 
-.App-link {
-  color: #61dafb;
+.entete nav a:hover,
+.entete nav a.active {
+    color: white;
+    text-decoration: underline;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+main {
+    min-height: calc(100vh - 120px);
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+    text-align: center;
+    padding: 16px;
+    background: #2c3e50;
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+/* ---------- Panneau admin (adminPanel.js) ---------- */
+.admin {
+    display: flex;
+    min-height: calc(100vh - 120px);
+}
+
+.admin-menu {
+    width: 200px;
+    background: #e6e3dd;
+    border-right: 1px solid #ccc;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-menu h2 {
+    font-size: 1.1rem;
+    margin-top: 0;
+}
+
+.admin-menu a {
+    color: #222;
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 4px;
+}
+
+.admin-menu a:hover {
+    background: #d3cec5;
+}
+
+.admin-menu a.active {
+    background: #2c3e50;
+    color: white;
+}
+
+.admin-contenu {
+    flex: 1;
+    padding: 24px;
+}
+
+/* ---------- Barre de recherche ---------- */
+.admin-contenu > input {
+    width: 300px;
+    padding: 8px;
+    margin-bottom: 16px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}
+
+/* ---------- Tableaux ---------- */
+.tableau {
+    width: 100%;
+    border-collapse: collapse;
+    background: #e6e3dd;
+}
+
+.tableau th,
+.tableau td {
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+.tableau th {
+    background: #cfc9be;
+}
+
+.tableau tbody tr:hover {
+    background: #dcd8d0;
+}
+
+/* ---------- Boutons ---------- */
+button {
+    padding: 6px 12px;
+    margin: 2px;
+    border: 1px solid #888;
+    border-radius: 4px;
+    background: #e6e3dd;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #d3cec5;
+}
+
+.btn-creer {
+    background: #27ae60;
+    border-color: #27ae60;
+    color: white;
+}
+
+.btn-modifier {
+    background: #2980b9;
+    border-color: #2980b9;
+    color: white;
+}
+
+.btn-supprimer {
+    background: #c0392b;
+    border-color: #c0392b;
+    color: white;
+}
+
+.btn-creer:hover,
+.btn-modifier:hover,
+.btn-supprimer:hover {
+    opacity: 0.85;
+}
+
+/* ---------- Popups (creer / modifier / supprimer) ---------- */
+.boite {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #e6e3dd;
+    padding: 24px;
+    border: 1px solid #888;
+    border-radius: 8px;
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.4); /* assombrit le fond derrière la popup */
+    min-width: 350px;
+    z-index: 10;
+}
+
+.boite h2 {
+    margin-top: 0;
+}
+
+.boite label {
+    display: inline-block;
+    margin: 6px 0;
+}
+
+.boite input,
+.boite select {
+    padding: 6px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}
+
+.boite-danger {
+    border-top: 6px solid #c0392b;
+}
+
+/* Message d'erreur du formulaire réservation */
+.boite p[role="alert"] {
+    color: #c0392b;
 }
