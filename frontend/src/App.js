@@ -14,7 +14,7 @@ import ModifierClient from "./components/client/modifierClient";
 import SupprimerClient from "./components/client/supprimerClient";
 
 import PageReservation from "./components/reservation/pageReservation";
-
+import PageChambresDisponibles from "./components/chambreClient/pageChambresDisponibles";
 
 const PageClients = () => (
   <>
@@ -39,6 +39,7 @@ function App() {
             <Route path="usagers" element={<PageClients />} />
             <Route path="types-chambre" element={<PageTypesChambre />} />
           </Route>
+          <Route path="/chambres" element={<PageChambresDisponibles />} />
           <Route path="/login" element={<Login />} />
           <Route path="*" element={<p>Page à venir.</p>} />
         </Route>
