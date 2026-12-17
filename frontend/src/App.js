@@ -11,7 +11,7 @@ import PageChambres from "./components/chambre/pageChambres";
 import PageClients from "./components/client/pageClient";
 
 import PageReservation from "./components/reservation/pageReservation";
-
+import PageChambresDisponibles from "./components/chambreClient/pageChambresDisponibles";
 
 function App() {
   return (
@@ -27,6 +27,7 @@ function App() {
             <Route path="usagers" element={<PageClients />} />
             <Route path="types-chambre" element={<PageTypesChambre />} />
           </Route>
+          <Route path="/chambres" element={<PageChambresDisponibles />} />
           <Route path="/login" element={<Login />} />
           <Route path="*" element={<p>Page à venir.</p>} />
         </Route>
