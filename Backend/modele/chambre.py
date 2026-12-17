@@ -1,5 +1,4 @@
 from typing import List, TYPE_CHECKING
-from typing import List
 from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, relationship, mapped_column
 from modele.base import Base

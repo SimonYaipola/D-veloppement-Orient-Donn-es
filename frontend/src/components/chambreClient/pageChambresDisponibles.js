@@ -1,28 +1,54 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import FormulaireReservationClient from "./formulaireReservationClient";
+import CarteChambre from "./carteChambre";
 import instance from "../../axiosConfig";
-const CHAMBRE = { numero_chambre: 1 };
+
 const compte = { username: "johndoe", password: "secret" };
 const RESTER_CONNECTE = false;
 
 const formulaire = { headers: { "Content-Type": "application/x-www-form-urlencoded" } };
 
+// Les routes de l'API demandent un token, même pour la page publique
+const connecter = async () => {
+    const reponseToken = await instance.post("/token", compte, formulaire);
+    localStorage.setItem(
+        "AUTH_TOKEN",
+        `${reponseToken.data.token_type} ${reponseToken.data.access_token}`
+    );
+};
+
 const PageChambresDisponibles = () => {
+    const [chambres, setChambres] = useState([]);
+    const [chambreChoisie, setChambreChoisie] = useState(null);
     const [erreur, setErreur] = useState("");
     const [confirmation, setConfirmation] = useState(null);
+    const [tri, setTri] = useState("prix-croissant");
+    const [typeChoisi, setTypeChoisi] = useState("");
+    const [disponiblesSeulement, setDisponiblesSeulement] = useState(false);
+
+    useEffect(() => {
+        const getChambres = async () => {
+            try {
+                await connecter();
+                const response = await instance.get("/chambres");
+                setChambres(response.data);
+            } catch (error) {
+                console.log(error);
+            } finally {
+                if (!RESTER_CONNECTE) localStorage.removeItem("AUTH_TOKEN");
+            }
+        };
+        getChambres();
+    }, []);
 
     const seConnecter = async (champs) => {
         setErreur("");
         setConfirmation(null);
         try {
-            const reponseToken = await instance.post("/token", compte, formulaire);
-            localStorage.setItem(
-                "AUTH_TOKEN",
-                '${reponseToken.data.token_type} ${reponseToken.data.access_token}'
-            );
+            await connecter();
 
-            //Vérification si la chambre peut être réservé
-            const reponseChambre = await instanec.get('/chambre/${champs.numero_chambre}');
+            //Vérification si la chambre peut être réservée
+            const reponseChambre = await instance.get(`/chambre/${champs.numero_chambre}`);
             const chambre = reponseChambre.data;
             if (!chambre.disponible_reservation) {
                 throw new Error("La chambre n'est pas disponible à la réservation");
@@ -62,6 +88,7 @@ const PageChambresDisponibles = () => {
             }
 
             setConfirmation(reponseReservation.data);
+            setChambreChoisie(null);
         } catch (error) {
             console.log(error);
             const detail = error.response?.data?.detail;
@@ -71,9 +98,65 @@ const PageChambresDisponibles = () => {
             if (!RESTER_CONNECTE) localStorage.removeItem("AUTH_TOKEN");
         }
     };
+        // Liste des types présents, sans doublons, pour le menu déroulant
+    const types = [...new Set(chambres.map((c) => c.type_chambre.nom_type))];
+
+    const prix = (c) => c.type_chambre.prix_plancher;
+
+    const comparer = {
+        "prix-croissant": (a, b) => prix(a) - prix(b),
+        "prix-decroissant": (a, b) => prix(b) - prix(a),
+        "type": (a, b) => a.type_chambre.nom_type.localeCompare(b.type_chambre.nom_type),
+        "disponibilite": (a, b) => b.disponible_reservation - a.disponible_reservation,
+    };
+
+    const chambresAffichees = chambres
+        .filter((c) => !disponiblesSeulement || c.disponible_reservation)
+        .filter((c) => !typeChoisi || c.type_chambre.nom_type === typeChoisi)
+        .sort(comparer[tri]);
+
 
     return (
+        
         <>
+        <div className="menu-tri">
+    <label>
+        Trier par :{" "}
+        <select value={tri} onChange={(e) => setTri(e.target.value)}>
+            <option value="prix-croissant">Prix croissant</option>
+            <option value="prix-decroissant">Prix décroissant</option>
+            <option value="type">Type</option>
+            <option value="disponibilite">Disponibilité</option>
+        </select>
+    </label>
+
+    <label>
+        Type :{" "}
+        <select value={typeChoisi} onChange={(e) => setTypeChoisi(e.target.value)}>
+            <option value="">Tous les types</option>
+            {types.map((t) => (
+                <option key={t} value={t}>{t}</option>
+            ))}
+        </select>
+    </label>
+
+    <label>
+        <input
+            type="checkbox"
+            checked={disponiblesSeulement}
+            onChange={(e) => setDisponiblesSeulement(e.target.checked)}
+        />{" "}
+        Disponibles seulement
+    </label>
+</div>
+
+<div className="grille-chambres">
+    {chambresAffichees.map((c) => (
+        <CarteChambre key={c.idChambre} chambre={c} onReserver={setChambreChoisie} />
+    ))}
+</div>
+
+{chambresAffichees.length === 0 && <p>Aucune chambre ne correspond à ces critères.</p>}
             <h1>Réserver une chambre</h1>
 
             {confirmation && (
@@ -86,7 +169,23 @@ const PageChambresDisponibles = () => {
 
             {erreur && <p role="alert">{erreur}</p>}
 
-            <FormulaireReservationClient chambre={CHAMBRE} onSeConnecter={seConnecter} />
+            <div className="grille-chambres">
+                {chambres.map((c) => (
+                    <CarteChambre key={c.idChambre} chambre={c} onReserver={setChambreChoisie} />
+                ))}
+            </div>
+
+            {chambreChoisie && (
+                <div className="boite">
+                    <h2>Réserver la chambre {chambreChoisie.numero_chambre}</h2>
+                    <FormulaireReservationClient
+                        key={chambreChoisie.idChambre}
+                        chambre={chambreChoisie}
+                        onSeConnecter={seConnecter}
+                    />
+                    <button onClick={() => setChambreChoisie(null)}>Annuler</button>
+                </div>
+            )}
         </>
     );
 };
