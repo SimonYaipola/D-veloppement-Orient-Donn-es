@@ -17,4 +17,4 @@ const AdminPanel = () => (
     </div>
 );
 
-export default withAuthentication(AdminPanel);
+export default withAuthentication(AdminPanel, "admin");

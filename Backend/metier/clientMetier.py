@@ -55,6 +55,22 @@ with Session(engine) as session:
 
             return ClientDTO(client)
 
+    def authentifierClient(mobile: str, mot_de_passe: str):
+        if not mobile or not mot_de_passe:
+            raise ValueError("Le mobile et le mot de passe sont obligatoires.")
+
+        with Session(engine) as session:
+            # Le numéro de mobile sert à identifier le client
+            stmt = select(Client).where(
+                Client.mobile == mobile
+            )
+            client = session.execute(stmt).scalars().first()
+
+            if client is None or client.mot_de_passe != mot_de_passe:
+                raise ValueError("Usager ou mot de passe incorrect.")
+
+            return ClientDTO(client)
+
     def getTousLesClients():
         with Session(engine) as session:
             stmt = select(Client).order_by(Client.nom, Client.prenom)

@@ -14,6 +14,7 @@ const PageReservation = () => {
     const [enCreation, setEnCreation] = useState(false);       // boîte Créer ouverte
     const [clients, setClients] = useState([]);                 // pour le menu Usager
     const [chambres, setChambres] = useState([]);               // pour le menu Chambre
+    const [erreur, setErreur] = useState("");                   // message d'erreur de la création
 
     useEffect(() => {
         const getReservations = async () => {
@@ -103,10 +104,14 @@ const PageReservation = () => {
             setEnCreation(false);
         } catch (error) {
             console.log(error);
+            const detail = error.response?.data?.detail;
+            if (typeof detail === "string") setErreur(detail);
+            else setErreur("Impossible de créer la réservation.");
         }
     };
 
     const ouvrirCreation = () => {
+        setErreur("");
         setEnCreation(true);
         setEnModification(null);
         setASupprimer(null);
@@ -140,6 +145,7 @@ const PageReservation = () => {
                 <CreerReservation
                     clients={clients}
                     chambres={chambres}
+                    erreur={erreur}
                     onCreer={creer}
                     onAnnuler={() => setEnCreation(false)}
                 />

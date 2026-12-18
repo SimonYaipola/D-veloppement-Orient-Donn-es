@@ -20,6 +20,7 @@ const FormulaireReservation =  ({ initial, clients = [], chambres = [], texteBou
         if (champs.date_fin_reservation < champs.date_debut_reservation)
             return setErreur("La date de fin doit être après la date de début.");
 
+        setErreur("");
         onEnregistrer({
             ...champs,
             numero_reservation: Number(champs.numero_reservation),
@@ -56,7 +57,7 @@ const FormulaireReservation =  ({ initial, clients = [], chambres = [], texteBou
                     <br />
                     <label>
                         Chambre : {""}
-                        <select name="id_chambre" value={champs.idChambre} onChange={changer} required>
+                        <select name="idChambre" value={champs.idChambre} onChange={changer} required>
 
                             <option value="">Sélectionnez une chambre</option>
                             {chambres.map((c) => (
