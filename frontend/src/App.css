@@ -298,3 +298,46 @@ button:hover {
     background-color: #9C9C9C;
     cursor: not-allowed;
 }
+
+/* ---------- Interface des clients ---------- */
+.page-chambres {
+    padding: 24px;
+}
+
+.page-chambres > p[role="alert"],
+.page-compte p[role="alert"] {
+    color: #c0392b;
+}
+
+.confirmation {
+    padding: 12px 16px;
+    color: #315C45;
+    background-color: #F5EFE3;
+    border: 2px solid #315C45;
+    border-radius: 8px;
+}
+
+/* ---------- Connexion / création de compte / profil ---------- */
+.page-compte {
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 24px;
+    background: #e6e3dd;
+    border: 1px solid #888;
+    border-radius: 8px;
+}
+
+.page-compte h1 {
+    margin-top: 0;
+}
+
+.page-compte label {
+    display: inline-block;
+    margin: 6px 0;
+}
+
+.page-compte input {
+    padding: 6px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}

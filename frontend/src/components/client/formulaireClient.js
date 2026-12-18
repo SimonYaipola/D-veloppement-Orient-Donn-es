@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const FormulaireClient = ({ initial, texteBouton, onEnregistrer }) => {
+const FormulaireClient = ({ initial, texteBouton, onEnregistrer, confirmation = false }) => {
     const [champs, setChamps] = useState({
         prenom_client: initial?.prenom_client ?? "",
         nom_client: initial?.nom_client ?? "",
@@ -8,6 +8,8 @@ const FormulaireClient = ({ initial, texteBouton, onEnregistrer }) => {
         mobile_client: initial?.mobile_client ?? "",
         mot_de_passe_client: initial?.mot_de_passe_client ?? "",
     });
+    const [confirmationMotDePasse, setConfirmationMotDePasse] = useState("");
+    const [erreur, setErreur] = useState("");
 
     const changer = (e) => {
         const { name, value } = e.target;
@@ -16,6 +18,9 @@ const FormulaireClient = ({ initial, texteBouton, onEnregistrer }) => {
 
     const soumettre = (e) => {
         e.preventDefault();
+        if (confirmation && champs.mot_de_passe_client !== confirmationMotDePasse)
+            return setErreur("Les mots de passe ne correspondent pas.");
+        setErreur("");
         onEnregistrer({
             prenom_client: champs.prenom_client.trim(),
             nom_client: champs.nom_client.trim(),
@@ -53,6 +58,16 @@ const FormulaireClient = ({ initial, texteBouton, onEnregistrer }) => {
                 <input type="password" name="mot_de_passe_client" value={champs.mot_de_passe_client} onChange={changer} required maxLength="60" />
             </label>
             <br />
+            {confirmation && (
+                <>
+                    <label>
+                        Confirmer le mot de passe :{" "}
+                        <input type="password" name="confirmation_mot_de_passe" value={confirmationMotDePasse} onChange={(e) => setConfirmationMotDePasse(e.target.value)} required maxLength="60" />
+                    </label>
+                    <br />
+                </>
+            )}
+            {erreur && <p role="alert">{erreur}</p>}
             <button type="submit">{texteBouton}</button>
         </form>
     );

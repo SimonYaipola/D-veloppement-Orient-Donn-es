@@ -1,7 +1,8 @@
+from datetime import date
 from typing import Optional
 import uuid
 
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 from DTO.reservationDTO import ReservationDTO, RechercherReservationDTO
 from engine.connexion import engine
@@ -30,6 +31,39 @@ with Session(engine) as session:
                 client=client,
                 chambre=chambre,
                 numero_reservation=reservation.numero_reservation
+            )
+
+            session.add(nouvelleReservation)
+            session.commit()
+            session.refresh(nouvelleReservation)
+            return ReservationDTO(nouvelleReservation)
+
+
+    def reserverChambre(id_client: uuid.UUID, id_chambre: uuid.UUID, date_debut: date, date_fin: date):
+        if date_fin < date_debut:
+            raise ValueError("La date de fin doit être postérieure ou égale à la date du début.")
+
+        with Session(engine) as session:
+            chambre = session.get(Chambre, str(id_chambre).upper())
+            client = session.get(Client, str(id_client).upper())
+            if chambre is None or client is None:
+                raise ValueError("Chambre ou client introuvable.")
+
+            if not chambre.disponible_reservation:
+                raise ValueError("La chambre n'est pas disponible à la réservation.")
+
+            # Le numéro de réservation suit le dernier numéro utilisé
+            dernierNumero = session.execute(select(func.max(Reservation.numero_reservation))).scalar()
+
+            nouvelleReservation = Reservation(
+                id_reservation=str(uuid.uuid4()).upper(),
+                date_debut_reservation=date_debut,
+                date_fin_reservation=date_fin,
+                prix_jour=chambre.type_chambre.prix_plancher or 0,
+                info_reservation="Réservation faite par le client",
+                client=client,
+                chambre=chambre,
+                numero_reservation=(dernierNumero or 0) + 1
             )
 
             session.add(nouvelleReservation)
